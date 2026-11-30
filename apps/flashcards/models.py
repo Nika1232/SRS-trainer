@@ -12,7 +12,7 @@ class BaseModel(models.Model):
 class Deck(BaseModel):
     name = models.CharField()
     description = models.TextField()
-    owner = models.ForeignKey(User)
+    owner = models.ForeignKey(User, )
     is_public = models.BooleanField()
 
 
