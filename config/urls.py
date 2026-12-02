@@ -3,8 +3,8 @@ from django.urls import path, include
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("accounts/", ),
-    path("ai/", include('apps.ai.urls')),
-    path("flashcards/", include('apps.flashcards.urls')),
-    path("", include('apps.flashcards.urls')),
+    path("accounts/", include("django.contrib.auth.urls")),
+    path("ai/", include("apps.ai.urls")),
+    path("srs/", include("apps.srs.urls")),
+    path("", include("apps.flashcards.urls")),
 ]

@@ -1,4 +1,5 @@
 from pathlib import Path
+import os
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -26,8 +27,8 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "apps.ai.apps.AiConfig",
-    "apps.flashcards.apps.AiConfig",
-    "apps.srs.apps.AiConfig",
+    "apps.flashcards.apps.FlashcardsConfig",
+    "apps.srs.apps.SrsConfig",
 ]
 
 MIDDLEWARE = [
@@ -40,7 +41,7 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
-ROOT_URLCONF = "myproject.urls"
+ROOT_URLCONF = "config.urls"
 
 TEMPLATES = [
     {
@@ -57,7 +58,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = "myproject.wsgi.application"
+WSGI_APPLICATION = "config.wsgi.application"
 
 
 # Database
@@ -106,6 +107,7 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = "static/"
+STATICFILES_DIRS = [BASE_DIR / "static"]
 
 
 # Email
@@ -117,6 +119,15 @@ MAILERS = {
     },
 }
 
-LOGIN_URL = ""
+LOGIN_URL = "login"
 
-LOGIN_REDIRECT_URL = ""
+LOGIN_REDIRECT_URL = "flashcards:deck-list"
+
+LOGOUT_REDIRECT_URL = "login"
+
+
+AI_PROVIDER = os.environ.get("AI_PROVIDER", "fake")
+AI_BASE_URL = os.environ.get("AI_BASE_URL", "")
+AI_API_KEY = os.environ.get("AI_API_KEY", "")
+AI_MODEL = os.environ.get("AI_MODEL", "")
+AI_TIMEOUT = float(os.environ.get("AI_TIMEOUT", "60"))

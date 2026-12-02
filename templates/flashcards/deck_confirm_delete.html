@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Удалить колоду?</h1>
+
+<p>Колода <strong>«{{ object.name }}»</strong> и все её карточки будут удалены безвозвратно.</p>
+<p class="muted">История повторений этих карточек тоже удалится (связь <code>CASCADE</code>).</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="button danger">Удалить</button>
+    <a href="{% url 'flashcards:deck-detail' object.pk %}">Отмена</a>
+</form>
+{% endblock %}

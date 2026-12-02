@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>{% if object %}Изменить карточку{% else %}Новая карточка{% endif %}</h1>
+
+<form method="post" class="form">
+    {% csrf_token %}
+
+    {% for field in form %}
+        <div class="form-row">
+            {{ field.label_tag }}
+            {{ field }}
+            {% if field.errors %}<span class="error">{{ field.errors.0 }}</span>{% endif %}
+        </div>
+    {% endfor %}
+
+    <button type="submit" class="button primary">Сохранить</button>
+    {% if object %}
+        <a href="{% url 'flashcards:deck-detail' object.deck.pk %}">Отмена</a>
+    {% else %}
+        <a href="{% url 'flashcards:deck-detail' view.kwargs.deck_pk %}">Отмена</a>
+    {% endif %}
+</form>
+{% endblock %}

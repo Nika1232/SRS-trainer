@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Мои колоды</h1>
+    <a class="button primary" href="{% url 'flashcards:deck-create' %}">+ Новая колода</a>
+</div>
+
+{% if decks %}
+    <ul class="deck-list">
+        {% for deck in decks %}
+            <li class="deck-item">
+                <a href="{% url 'flashcards:deck-detail' deck.pk %}" class="deck-name">{{ deck.name }}</a>
+                {% if deck.description %}
+                    <p class="muted">{{ deck.description }}</p>
+                {% endif %}
+                <p class="muted small">
+                    Карточек: {{ deck.cards.count }}
+                </p>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p class="muted">Колод пока нет. Создай первую — или сгенерируй карточки через ИИ.</p>
+{% endif %}
+{% endblock %}

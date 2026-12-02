@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Сгенерировать карточки через ИИ</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+    {% for field in form %}
+        <p>
+            {{ field.label_tag }}<br>
+            {{ field }}
+            {% if field.errors %}
+                <span class="error">{{ field.errors.0 }}</span>
+            {% endif %}
+        </p>
+    {% endfor %}
+
+    {% if form.non_field_errors %}
+        <p class="error">{{ form.non_field_errors.0 }}</p>
+    {% endif %}
+
+    <button type="submit">Сгенерировать</button>
+    <a href="{% url 'flashcards:deck-list' %}">Отмена</a>
+</form>
+
+<p class="hint">
+    Генерация через локальную модель может занять 10–30 секунд — страница подождёт.
+</p>
+{% endblock %}

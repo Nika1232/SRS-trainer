@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Удалить карточку?</h1>
+
+<div class="preview">
+    <p><strong>{{ object.front }}</strong></p>
+    <p class="muted">{{ object.back }}</p>
+</div>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="button danger">Удалить</button>
+    <a href="{% url 'flashcards:deck-detail' object.deck.pk %}">Отмена</a>
+</form>
+{% endblock %}

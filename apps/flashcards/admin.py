@@ -11,7 +11,7 @@ class AdminDeck(admin.ModelAdmin):
         'owner',
         'is_public',
     )
-    search_fields = ('name')
+    search_fields = ['name']
 
 
 class AdminCard(admin.ModelAdmin):
@@ -22,7 +22,7 @@ class AdminCard(admin.ModelAdmin):
         'notes',
         'source',
     )
-    search_fields = ('front')
+    search_fields = ['front']
 
 
 admin.site.register(Deck, AdminDeck)

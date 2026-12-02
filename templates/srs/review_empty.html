@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="empty-state">
+    <h1>На сегодня всё</h1>
+    <p class="muted">
+        {% if deck %}
+            В колоде «{{ deck.name }}» больше нет карточек к повторению.
+        {% else %}
+            Все карточки на сегодня повторены.
+        {% endif %}
+        Возвращайся завтра.
+    </p>
+    <a class="button primary" href="{% url 'flashcards:deck-list' %}">К колодам</a>
+</div>
+{% endblock %}

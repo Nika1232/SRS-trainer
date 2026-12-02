@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>{{ deck.name }}</h1>
+        {% if deck.description %}<p class="muted">{{ deck.description }}</p>{% endif %}
+    </div>
+    <div class="actions">
+        <a class="button primary" href="{% url 'srs:review' %}?deck={{ deck.pk }}">Учить</a>
+        <a class="button" href="{% url 'ai:generate' %}?deck={{ deck.pk }}">Сгенерировать ИИ</a>
+        <a class="button" href="{% url 'flashcards:deck-update' deck.pk %}">Изменить</a>
+        <a class="button danger" href="{% url 'flashcards:deck-delete' deck.pk %}">Удалить колоду</a>
+    </div>
+</div>
+
+<div class="page-header">
+    <h2>Карточки ({{ deck.cards.count }})</h2>
+    <a class="button" href="{% url 'flashcards:card-create' deck.pk %}">+ Карточка</a>
+</div>
+
+{% if deck.cards.all %}
+    <ul class="card-list">
+        {% for card in deck.cards.all %}
+            <li class="card-item">
+                <div class="card-front"><strong>{{ card.front }}</strong></div>
+                <div class="card-back">{{ card.back }}</div>
+                {% if card.notes %}<div class="muted small">{{ card.notes }}</div>{% endif %}
+                <div class="card-actions">
+                    <a href="{% url 'flashcards:card-update' card.pk %}">Изменить</a>
+                    <a href="{% url 'flashcards:card-delete' card.pk %}" class="danger">Удалить</a>
+                </div>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p class="muted">Карточек нет. Добавь вручную или сгенерируй через ИИ.</p>
+{% endif %}
+
+<p><a href="{% url 'flashcards:deck-list' %}">← Все колоды</a></p>
+{% endblock %}

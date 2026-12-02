@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="review-header">
+    <a href="{% url 'flashcards:deck-list' %}">← к колодам</a>
+    <span class="muted">Осталось: {{ total_left }}</span>
+</div>
+
+<article class="review-card">
+    <div class="review-front">{{ card.front }}</div>
+
+    <button type="button" id="reveal-btn" class="button">Показать ответ</button>
+
+    <div id="back-block" class="review-back" hidden>
+        <div>{{ card.back }}</div>
+        {% if card.notes %}<p class="muted small">{{ card.notes }}</p>{% endif %}
+
+        <form method="post" action="{% url 'srs:answer' card.pk %}" class="quality-form">
+            {% csrf_token %}
+            {% if deck %}<input type="hidden" name="deck" value="{{ deck.pk }}">{% endif %}
+            <button type="submit" name="quality" value="2" class="q-btn q-again">Снова</button>
+            <button type="submit" name="quality" value="3" class="q-btn q-hard">Трудно</button>
+            <button type="submit" name="quality" value="4" class="q-btn q-good">Нормально</button>
+            <button type="submit" name="quality" value="5" class="q-btn q-easy">Легко</button>
+        </form>
+
+        <div class="explain-block">
+            <button type="button" id="explain-btn" class="link-button"
+                    data-url="{% url 'ai:explain' card.pk %}">Объясни, что не так</button>
+            <div id="explanation" class="explanation" hidden></div>
+        </div>
+    </div>
+</article>
+
+<script src="{% static 'js/review.js' %}"></script>
+{% endblock %}

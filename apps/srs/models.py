@@ -3,7 +3,7 @@ from django.utils import timezone
 from django.contrib.auth.models import User
 from django.db import models
 
-from flashcards.models import Card
+from apps.flashcards.models import Card
 
 
 class CardReview(models.Model):
